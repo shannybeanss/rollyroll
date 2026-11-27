@@ -18,6 +18,9 @@
 		A1000019 /* PhotoGrouper.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000009 /* PhotoGrouper.swift */; };
 		A100001A /* ThumbnailLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = A100000A /* ThumbnailLoader.swift */; };
 		A100001B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A100000B /* Assets.xcassets */; };
+		A1000031 /* PlaceCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000030 /* PlaceCache.swift */; };
+		A1000033 /* LocationInferrer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000032 /* LocationInferrer.swift */; };
+		A1000035 /* MediaDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1000034 /* MediaDetailView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -34,6 +37,9 @@
 		A100000A /* ThumbnailLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThumbnailLoader.swift; sourceTree = "<group>"; };
 		A100000B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A100000C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A1000030 /* PlaceCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceCache.swift; sourceTree = "<group>"; };
+		A1000032 /* LocationInferrer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationInferrer.swift; sourceTree = "<group>"; };
+		A1000034 /* MediaDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaDetailView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -92,6 +98,8 @@
 				A1000008 /* GeocodingService.swift */,
 				A1000009 /* PhotoGrouper.swift */,
 				A100000A /* ThumbnailLoader.swift */,
+				A1000030 /* PlaceCache.swift */,
+				A1000032 /* LocationInferrer.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -102,6 +110,7 @@
 				A1000002 /* RootView.swift */,
 				A1000003 /* CountryListView.swift */,
 				A1000004 /* ThumbnailView.swift */,
+				A1000034 /* MediaDetailView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -185,6 +194,9 @@
 				A1000018 /* GeocodingService.swift in Sources */,
 				A1000019 /* PhotoGrouper.swift in Sources */,
 				A100001A /* ThumbnailLoader.swift in Sources */,
+				A1000031 /* PlaceCache.swift in Sources */,
+				A1000033 /* LocationInferrer.swift in Sources */,
+				A1000035 /* MediaDetailView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

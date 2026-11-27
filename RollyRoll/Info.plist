@@ -3,7 +3,11 @@
 <plist version="1.0">
 <dict>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Rolly Roll reads your photos to group them by country, date, and venue. Your photos are never uploaded or changed.</string>
+	<string>Rolly Roll reads your photos and videos to group them by country, date, and venue. Your media is never uploaded or changed.</string>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>photos-redirect</string>
+	</array>
 	<key>UILaunchScreen</key>
 	<dict/>
 </dict>

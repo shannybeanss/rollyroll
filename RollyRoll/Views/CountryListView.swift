@@ -92,7 +92,12 @@ private struct StopSectionView: View {
 
             LazyVGrid(columns: columns, spacing: 8) {
                 ForEach(stop.items) { item in
-                    ThumbnailView(item: item)
+                    NavigationLink {
+                        MediaDetailView(item: item)
+                    } label: {
+                        ThumbnailView(item: item)
+                    }
+                    .buttonStyle(.plain)
                 }
             }
             .padding(.horizontal)
