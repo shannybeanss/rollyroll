@@ -10,22 +10,33 @@ import Foundation
 import Photos
 import CoreLocation
 
-/// One photo, with the metadata we care about for grouping.
+/// One photo or video, with the metadata we care about for grouping.
 struct PhotoItem: Identifiable {
     let id: String              // PHAsset.localIdentifier
     let asset: PHAsset          // reference back to the real library asset
     let creationDate: Date?
     let location: CLLocation?
+    let isVideo: Bool
+    let duration: TimeInterval  // seconds; 0 for photos
 
     init(asset: PHAsset) {
         self.id = asset.localIdentifier
         self.asset = asset
         self.creationDate = asset.creationDate
         self.location = asset.location
+        self.isVideo = asset.mediaType == .video
+        self.duration = asset.duration
     }
 
-    /// True when we have GPS and can place this photo on the map.
+    /// True when we have GPS and can place this item on the map.
     var hasLocation: Bool { location != nil }
+
+    /// Video length as "1:23", or nil for photos.
+    var durationLabel: String? {
+        guard isVideo, duration > 0 else { return nil }
+        let total = Int(duration.rounded())
+        return String(format: "%d:%02d", total / 60, total % 60)
+    }
 }
 
 /// The resolved, human-readable place for a photo's coordinates.

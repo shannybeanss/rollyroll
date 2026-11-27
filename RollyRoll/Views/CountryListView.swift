@@ -2,8 +2,7 @@
 //  CountryListView.swift
 //  RollyRoll
 //
-//  The top of the browsable tree: a list of countries. Tapping one drills
-//  into its months and venues.
+//  The browsable trip diary: Country list → Day-by-day timeline of stops.
 //
 
 import SwiftUI
@@ -14,9 +13,9 @@ struct CountryListView: View {
     var body: some View {
         if countries.isEmpty {
             ContentUnavailableView(
-                "No photos yet",
-                systemImage: "photo",
-                description: Text("Photos will appear here once they load.")
+                "No media yet",
+                systemImage: "photo.on.rectangle.angled",
+                description: Text("Your photos and videos will appear here once they load.")
             )
         } else {
             List(countries) { country in
@@ -27,7 +26,7 @@ struct CountryListView: View {
                         Text(country.displayTitle)
                             .font(.body.weight(.medium))
                         Spacer()
-                        Text("\(country.photoCount)")
+                        Text("\(country.itemCount)")
                             .foregroundStyle(.secondary)
                     }
                 }
@@ -37,41 +36,24 @@ struct CountryListView: View {
     }
 }
 
-/// Inside a country: months, each containing venue sections with photo grids.
+/// Inside a country: a day-by-day timeline. Each day lists its stops in
+/// chronological order, each stop showing its time, venue, and media grid.
 struct CountryDetailView: View {
     let country: CountryGroup
 
-    private let columns = [GridItem(.adaptive(minimum: 110), spacing: 8)]
+    private let columns = [GridItem(.adaptive(minimum: 108), spacing: 8)]
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 24) {
-                ForEach(country.dates) { date in
-                    VStack(alignment: .leading, spacing: 14) {
-                        Text(date.title)
+            LazyVStack(alignment: .leading, spacing: 28) {
+                ForEach(country.days) { day in
+                    VStack(alignment: .leading, spacing: 16) {
+                        Text(day.title)
                             .font(.title3.weight(.bold))
                             .padding(.horizontal)
 
-                        ForEach(date.venues) { venue in
-                            VStack(alignment: .leading, spacing: 8) {
-                                HStack {
-                                    Image(systemName: "mappin.circle.fill")
-                                        .foregroundStyle(.tint)
-                                    Text(venue.venueName)
-                                        .font(.subheadline.weight(.semibold))
-                                    Text("(\(venue.photos.count))")
-                                        .font(.subheadline)
-                                        .foregroundStyle(.secondary)
-                                }
-                                .padding(.horizontal)
-
-                                LazyVGrid(columns: columns, spacing: 8) {
-                                    ForEach(venue.photos) { photo in
-                                        ThumbnailView(asset: photo.asset)
-                                    }
-                                }
-                                .padding(.horizontal)
-                            }
+                        ForEach(day.stops) { stop in
+                            StopSectionView(stop: stop, columns: columns)
                         }
                     }
                 }
@@ -80,5 +62,40 @@ struct CountryDetailView: View {
         }
         .navigationTitle(country.displayTitle)
         .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+/// One stop: time + venue header, then a grid of its photos and clips.
+private struct StopSectionView: View {
+    let stop: StopGroup
+    let columns: [GridItem]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Image(systemName: "mappin.circle.fill")
+                    .foregroundStyle(.tint)
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(stop.venueName)
+                        .font(.subheadline.weight(.semibold))
+                    HStack(spacing: 6) {
+                        if !stop.timeLabel.isEmpty {
+                            Text(stop.timeLabel)
+                        }
+                        Text(stop.countSummary)
+                    }
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                }
+            }
+            .padding(.horizontal)
+
+            LazyVGrid(columns: columns, spacing: 8) {
+                ForEach(stop.items) { item in
+                    ThumbnailView(item: item)
+                }
+            }
+            .padding(.horizontal)
+        }
     }
 }

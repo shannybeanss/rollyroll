@@ -54,10 +54,14 @@ final class PhotoLibraryModel: ObservableObject {
     private func loadAndGroup() async {
         state = .loading(progress: 0)
 
-        // 1. Fetch all image assets, newest first.
+        // 1. Fetch all images AND videos, newest first.
         let options = PHFetchOptions()
         options.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: false)]
-        options.predicate = NSPredicate(format: "mediaType == %d", PHAssetMediaType.image.rawValue)
+        options.predicate = NSPredicate(
+            format: "mediaType == %d OR mediaType == %d",
+            PHAssetMediaType.image.rawValue,
+            PHAssetMediaType.video.rawValue
+        )
         let result = PHAsset.fetchAssets(with: options)
 
         var items: [PhotoItem] = []
